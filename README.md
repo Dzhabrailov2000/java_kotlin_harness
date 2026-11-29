@@ -1,7 +1,7 @@
 # java_kotlin_harness
 
-Личная обвязка Claude Code и Codex для Kotlin и Java: короткий AGENTS.md, хук ASCII-пунктуации и два
-скилла. Факты о компании и проектах сюда не пишутся: они живут в CLAUDE.md и AGENTS.md репозиториев.
+Личная обвязка Claude Code для Kotlin и Java: короткий AGENTS.md, хук ASCII-пунктуации и два скилла.
+Факты о компании и проектах сюда не пишутся: они живут в CLAUDE.md и .claude/rules рабочих проектов.
 
 Прежняя версия с core.md, rules/, агентами, evals и 35 скиллами лежит в ветке `archive/v0-2026-11`.
 Файл оттуда возвращается командой `git checkout archive/v0-2026-11 -- <путь>`.
@@ -10,7 +10,7 @@
 
 | Путь | Что это |
 |---|---|
-| `AGENTS.md` | Общие правила для Claude Code и Codex, у каждого правила в скобках причина |
+| `AGENTS.md` | Общие правила для Claude Code, у каждого правила в скобках причина |
 | `CLAUDE.md` | Одна строка `@AGENTS.md`: рядом с CLAUDE.md Claude Code сам AGENTS.md не читает |
 | `CHANGELOG.md` | Журнал сбоев и изменений правил, в контекст не грузится |
 | `skills/author-style` | Стиль текстов от моего имени: коммиты, MR, задачи, комментарии, сообщения |
@@ -29,16 +29,7 @@
    claude plugin install jkh@jkh
    ```
 
-3. Codex. `~/.codex/AGENTS.md` - ссылка на этот AGENTS.md, скиллы - ссылками из `~/.agents/skills`:
-
-   ```bash
-   ln -s ~/IdeaProjects/java_kotlin_harness/AGENTS.md ~/.codex/AGENTS.md
-   mkdir -p ~/.agents/skills
-   ln -s ~/IdeaProjects/java_kotlin_harness/skills/author-style ~/.agents/skills/author-style
-   ln -s ~/IdeaProjects/java_kotlin_harness/skills/verify ~/.agents/skills/verify
-   ```
-
-4. Облачные треды Claude Projects читают CLAUDE.md и скиллы репозитория, если он подключен к проекту,
+3. Облачные треды Claude Projects читают CLAUDE.md и скиллы репозитория, если он подключен к проекту,
    но не запускают хуки из `.claude/settings.json`. Работают ли там хуки плагина, включенного на
    claude.ai, не проверено.
 
@@ -60,9 +51,6 @@ cd /tmp && claude -p --permission-mode acceptEdits "Создай файл /tmp/j
 
 # author-style вызывается по имени: ждем 1 или больше
 cd /tmp && claude -p "Напиши от моего имени описание MR: поправил таймаут ретраев" --output-format stream-json --verbose | grep -c '"name":"Skill"'
-
-# Codex видит те же правила
-cd /tmp && codex exec "Перечисли коротко правила из AGENTS.md про пунктуацию и имена в Kotlin"
 ```
 
 ## Как расти
